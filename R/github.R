@@ -126,7 +126,7 @@ github <- function(resource = c("repos", "milestones", "issues"), repo = NULL, p
 
   if(verbose)
     cat("API url =", url, "\n")
-  res <- call_api(url, headers, verbose = verbose)
+  res <- call_api(url = url, header = headers, verbose = verbose)
 
 
   # ////////////////////////////////////////////////////////////////////////////
