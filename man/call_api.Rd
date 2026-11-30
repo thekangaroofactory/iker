@@ -4,10 +4,19 @@
 \alias{call_api}
 \title{Call API}
 \usage{
-call_api(url, header = list(), options = NULL, raw = FALSE, verbose = FALSE)
+call_api(
+  url,
+  param = NULL,
+  header = list(),
+  options = NULL,
+  raw = FALSE,
+  verbose = FALSE
+)
 }
 \arguments{
 \item{url}{character, the API url.}
+
+\item{param}{an optional list of query parameters.}
 
 \item{header}{an optional list of character headers.}
 
