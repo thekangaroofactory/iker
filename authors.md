@@ -9,12 +9,12 @@
 ## Citation
 
 Peret P (2026). *iker: Iker Is Your Data Scribe*. R package version
-0.9.6, <https://thekangaroofactory.github.io/iker/>.
+0.9.7, <https://thekangaroofactory.github.io/iker/>.
 
     @Manual{,
       title = {iker: Iker Is Your Data Scribe},
       author = {Philippe Peret},
       year = {2026},
-      note = {R package version 0.9.6},
+      note = {R package version 0.9.7},
       url = {https://thekangaroofactory.github.io/iker/},
     }
