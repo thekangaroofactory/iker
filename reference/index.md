@@ -17,6 +17,8 @@
 
 - [`github()`](https://thekangaroofactory.github.io/iker/reference/github.md)
   : GitHub API
+- [`gh_changelog()`](https://thekangaroofactory.github.io/iker/reference/gh_changelog.md)
+  : Changelog
 - [`supabase_select()`](https://thekangaroofactory.github.io/iker/reference/supabase_select.md)
   [`supabase_upsert()`](https://thekangaroofactory.github.io/iker/reference/supabase_select.md)
   [`supabase_delete()`](https://thekangaroofactory.github.io/iker/reference/supabase_select.md)

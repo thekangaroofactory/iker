@@ -5,7 +5,14 @@ High level implementation of 'curl' fetch to memory.
 ## Usage
 
 ``` r
-call_api(url, header, options = NULL, raw = FALSE, verbose = FALSE)
+call_api(
+  url,
+  param = NULL,
+  header = list(),
+  options = NULL,
+  raw = FALSE,
+  verbose = FALSE
+)
 ```
 
 ## Arguments
@@ -14,9 +21,13 @@ call_api(url, header, options = NULL, raw = FALSE, verbose = FALSE)
 
   character, the API url.
 
+- param:
+
+  an optional list of query parameters.
+
 - header:
 
-  a list of character headers.
+  an optional list of character headers.
 
 - options:
 
@@ -41,7 +52,7 @@ a list (the full response).
 The values in `header` must be character strings (see examples).
 
 The list of options can be accessed with
-[`curl::curl_options()`](https://jeroen.r-universe.dev/curl/reference/curl_options.html).
+[`curl::curl_options()`](https://rdrr.io/pkg/curl/man/curl_options.html).
 
 When `raw` is FALSE, the content (& headers) of the response will be
 converted into character strings.

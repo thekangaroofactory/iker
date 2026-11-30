@@ -58,7 +58,7 @@ github(
 
 ## Value
 
-a data.frame.
+a data.frame or NULL.
 
 ## Details
 
