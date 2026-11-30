@@ -5,7 +5,8 @@
 #' High level implementation of 'curl' fetch to memory.
 #'
 #' @param url character, the API url.
-#' @param header a list of character headers.
+#' @param param an optional list of query parameters.
+#' @param header an optional list of character headers.
 #' @param options optional list (see details).
 #' @param raw a logical (default FALSE) if the raw content should be returned.
 #' @param verbose a logical (default FALSE) if logs should be printed to the console.
@@ -28,7 +29,7 @@
 #' call_api(url = "https://some/url", header = list(Accept = "application/json"))
 #' }
 
-call_api <- function(url, header, options = NULL, raw = FALSE, verbose = FALSE){
+call_api <- function(url, param = NULL, header = list(), options = NULL, raw = FALSE, verbose = FALSE){
 
   # -- check params
   stopifnot("url must be a character string" = is.character(url))
@@ -36,6 +37,13 @@ call_api <- function(url, header, options = NULL, raw = FALSE, verbose = FALSE){
   stopifnot("header must be a list" = is.list(header))
   if(!is.null(options))
     stopifnot("options must be a list" = is.list(options))
+  if(!is.null(param))
+    stopifnot("param must be a list" = is.list(param))
+
+  # -- prepare (flatten) query parameters
+  if(!is.null(param)){
+      param <- paste(names(param), param, sep = "=", collapse = "&")
+      url <- paste(url, param, sep = "?")}
 
   # -- build handle
   h <- curl::new_handle() |>

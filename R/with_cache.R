@@ -86,6 +86,10 @@ with_cache <- function(expr, path = Sys.getenv("R_IKER_CACHE_PATH"),
   # ////////////////////////////////////////////////////////////////////////////
   # cache content & cleanup
 
+  # check folder
+  if(!dir.exists(path))
+    dir.create(path, recursive = TRUE)
+
   # get content
   files <- list.files(path, full.names = TRUE)
   cache_files <- data.frame(file = files,

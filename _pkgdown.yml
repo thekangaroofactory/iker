@@ -20,6 +20,7 @@ reference:
 - title: Specific connectors
   contents:
   - github
+  - gh_changelog
   - supabase_select
   - supabase_upsert
   - supabase_delete

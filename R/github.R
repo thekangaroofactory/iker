@@ -26,7 +26,7 @@
 #'
 #' `param` is used to pass query parameters to the API (see example).
 #'
-#' @returns a data.frame.
+#' @returns a data.frame or NULL.
 #' @export
 #'
 #' @examples
@@ -57,6 +57,9 @@ github <- function(resource = c("repos", "milestones", "issues"), repo = NULL, p
   stopifnot("user_agent is empty" = nchar(user_agent) > 0)
   api_version <- match.arg(api_version)
   resource <-  match.arg(resource)
+
+  # secure against url ending by /
+  url <- sub("/$", "", url)
 
 
   # ////////////////////////////////////////////////////////////////////////////
@@ -123,7 +126,7 @@ github <- function(resource = c("repos", "milestones", "issues"), repo = NULL, p
 
   if(verbose)
     cat("API url =", url, "\n")
-  res <- call_api(url, headers, verbose = verbose)
+  res <- call_api(url = url, header = headers, verbose = verbose)
 
 
   # ////////////////////////////////////////////////////////////////////////////
