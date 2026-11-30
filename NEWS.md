@@ -1,3 +1,21 @@
+
+# iker 0.9.7
+
+## Enhancement 
+
+- [call_api] Add query parameters as optional argument #54 
+- [with_cache] Create cache directory if it does not exist #53 
+- [call_api] Set default value for header parameter #52 
+- [github] Test url for ending character #48 
+
+## Feature 
+
+- Implement GitHub changelog function #51 
+
+## QA 
+
+- Improve reset_cache test coverage #50
+
 # iker 0.9.6
 
 API Connector: Setup the API functions.
