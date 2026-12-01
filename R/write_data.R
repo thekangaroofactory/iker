@@ -6,7 +6,9 @@
 #' @param file The name of the file to write (with extension)
 #' @param path A path where to write the data (see details).
 #' @param resource An optional resource name (used as sub folder inside path).
-#' @param ... arguments to pass to readr::write_delim()
+#' @param delim The delimiter used to separate values.
+#' @param append If FALSE (default), the file will be overwritten.
+#' @param ... arguments to pass to readr::write_delim().
 #'
 #' @details
 #' By default, path takes its value from the `R_IKER_PATH` environment variable.
@@ -29,7 +31,8 @@
 #' }
 
 
-write_data <- function(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL, ...){
+write_data <- function(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL,
+                       delim = ",", append = FALSE, ...){
 
   # ----------------------------------------------------------------------------
   # check parameters
@@ -98,6 +101,8 @@ write_data <- function(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NUL
       ktools::catl("[Iker] Writing data to file...")
       res <- readr::write_delim(x = x,
                                 file = ifelse(is.null(path), file, file.path(path, file)),
+                                delim = delim,
+                                append = append,
                                 ...)},
 
       # -- error

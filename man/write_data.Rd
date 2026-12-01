@@ -4,7 +4,15 @@
 \alias{write_data}
 \title{Write Data}
 \usage{
-write_data(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL, ...)
+write_data(
+  x,
+  file,
+  path = Sys.getenv("R_IKER_PATH"),
+  resource = NULL,
+  delim = ",",
+  append = FALSE,
+  ...
+)
 }
 \arguments{
 \item{x}{A data frame to write to disk.}
@@ -15,7 +23,11 @@ write_data(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL, ...)
 
 \item{resource}{An optional resource name (used as sub folder inside path).}
 
-\item{...}{arguments to pass to readr::write_delim()}
+\item{delim}{The delimiter used to separate values.}
+
+\item{append}{If FALSE (default), the file will be overwritten.}
+
+\item{...}{arguments to pass to readr::write_delim().}
 }
 \value{
 returns the input x invisibly, or FALSE when it fails

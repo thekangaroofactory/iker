@@ -28,6 +28,11 @@ save_data <- function(...) {
   # -- get ellipsis arguments
   args <- list(...)
 
+  # -- deprecate verbose
+  if("verbose" %in% names(args)){
+    lifecycle::deprecate_soft("0.9.8", "save_data(verbose)")
+    args$verbose <- NULL}
+
   # -- unwrap connector
   if("connector" %in% names(args))
     args <- append(args[-which(names(args) == "connector")], args$connector)
