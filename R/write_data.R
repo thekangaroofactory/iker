@@ -3,11 +3,10 @@
 #' Write Data
 #'
 #' @param x A data frame to write to disk.
+#' @param file The name of the file to write (with extension)
 #' @param path A path where to write the data (see details).
 #' @param resource An optional resource name (used as sub folder inside path).
-#' @param file The name of the file to write (with extension)
-#' @param delim Single character used to separate fields within a record.
-#' @param verbose If TRUE, additional messages will be sent to the console
+#' @param ... arguments to pass to readr::write_delim()
 #'
 #' @details
 #' By default, path takes its value from the `R_IKER_PATH` environment variable.
@@ -21,7 +20,6 @@
 #'
 #' Columns with POSIXct type will be converted to ISO-8601 character columns before writing the file
 #'
-#'
 #' @returns returns the input x invisibly, or FALSE when it fails
 #' @export
 #'
@@ -31,7 +29,7 @@
 #' }
 
 
-write_data <- function(x, path = Sys.getenv("R_IKER_PATH"), resource = NULL, file, delim = ",", verbose = FALSE){
+write_data <- function(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL, ...){
 
   # ----------------------------------------------------------------------------
   # check parameters
@@ -67,9 +65,7 @@ write_data <- function(x, path = Sys.getenv("R_IKER_PATH"), resource = NULL, fil
 
       # -- concatenate
       path <- file.path(path, resource)
-
-      if(verbose)
-        ktools::catl("[Iker] Update path with resource folder", level = 2)
+      ktools::catl("[Iker] Update path with resource folder", level = 2)
 
       # -- check new path
       if(!dir.exists(path))
@@ -98,13 +94,11 @@ write_data <- function(x, path = Sys.getenv("R_IKER_PATH"), resource = NULL, fil
       # -- Ensure datetime continuity (ISO-8601)
       x <- from_POSIXct(x)
 
-      if(verbose)
-        ktools::catl("[Iker] Writing data to file...")
-
       # -- expression
+      ktools::catl("[Iker] Writing data to file...")
       res <- readr::write_delim(x = x,
                                 file = ifelse(is.null(path), file, file.path(path, file)),
-                                delim = delim)},
+                                ...)},
 
       # -- error
       error = function(e)

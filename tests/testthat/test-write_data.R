@@ -44,7 +44,7 @@ test_that("write_data works", {
   dir.create(testdata_path, showWarnings = FALSE)
 
   # -- file with resource
-  x <- write_data(template_df, path = testdata_path, resource = "resource", file = "test.csv", verbose = TRUE)
+  x <- write_data(template_df, path = testdata_path, resource = "resource", file = "test.csv")
 
   # -- test
   expect_type(x, "list")

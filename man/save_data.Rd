@@ -4,13 +4,10 @@
 \alias{save_data}
 \title{Save Data To Connector}
 \usage{
-save_data(..., verbose = FALSE)
+save_data(...)
 }
 \arguments{
 \item{...}{arguments to pass to the connector function (see details).}
-
-\item{verbose}{a logical (default = FALSE) to indicate if additional traces
-should be sent to the console.}
 }
 \value{
 the output of the connector function.

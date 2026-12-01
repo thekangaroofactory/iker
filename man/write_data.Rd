@@ -4,27 +4,18 @@
 \alias{write_data}
 \title{Write Data}
 \usage{
-write_data(
-  x,
-  path = Sys.getenv("R_IKER_PATH"),
-  resource = NULL,
-  file,
-  delim = ",",
-  verbose = FALSE
-)
+write_data(x, file, path = Sys.getenv("R_IKER_PATH"), resource = NULL, ...)
 }
 \arguments{
 \item{x}{A data frame to write to disk.}
+
+\item{file}{The name of the file to write (with extension)}
 
 \item{path}{A path where to write the data (see details).}
 
 \item{resource}{An optional resource name (used as sub folder inside path).}
 
-\item{file}{The name of the file to write (with extension)}
-
-\item{delim}{Single character used to separate fields within a record.}
-
-\item{verbose}{If TRUE, additional messages will be sent to the console}
+\item{...}{arguments to pass to readr::write_delim()}
 }
 \value{
 returns the input x invisibly, or FALSE when it fails
