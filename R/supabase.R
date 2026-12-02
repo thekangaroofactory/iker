@@ -57,7 +57,10 @@ supabase_select <- function(table = Sys.getenv("SUPABASE_TABLE"), query = NULL,
 
 
   # call API
-  res <- call_api(url, headers, verbose = verbose)
+  res <- call_api(url = url,
+                  param = NULL,
+                  header = headers,
+                  verbose = verbose)
 
   # check & return
   if(res$status_code == 200){
@@ -103,7 +106,11 @@ supabase_upsert <- function(table = Sys.getenv("SUPABASE_TABLE"), data,
   options <- list("copypostfields" = payload)
 
   # call API
-  res <- call_api(url, headers, options, verbose = TRUE)
+  res <- call_api(url = url,
+                  param = NULL,
+                  header = headers,
+                  options = options,
+                  verbose = verbose)
 
   # check & return
   # 201 for created
@@ -155,7 +162,11 @@ supabase_delete <- function(table = Sys.getenv("SUPABASE_TABLE"), key = "id", va
   options <- list(customrequest = "DELETE")
 
   # call API
-  res <- call_api(url, headers, options, verbose = TRUE)
+  res <- call_api(url = url,
+                  param = NULL,
+                  header = headers,
+                  options = options,
+                  verbose = verbose)
 
   # check
   # 204 for successful delete
