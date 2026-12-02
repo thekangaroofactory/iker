@@ -1,5 +1,4 @@
 
-
 #' Save Data To Connector
 #'
 #' @param ... arguments to pass to the connector function (see details).
@@ -21,7 +20,6 @@
 #' # -- file connector
 #' save_data(file = "my_data.csv", path = getwd())
 #' }
-
 
 save_data <- function(...) {
 
@@ -55,6 +53,9 @@ save_data <- function(...) {
 
     # -- Supabase
     if(args$api == "supabase"){
+
+      # -- drop arg
+      args$api <- NULL
 
       # -- upsert
       if("data" %in% names(args))
