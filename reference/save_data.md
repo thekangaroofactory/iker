@@ -5,7 +5,7 @@ Save Data To Connector
 ## Usage
 
 ``` r
-save_data(..., verbose = FALSE)
+save_data(...)
 ```
 
 ## Arguments
@@ -13,11 +13,6 @@ save_data(..., verbose = FALSE)
 - ...:
 
   arguments to pass to the connector function (see details).
-
-- verbose:
-
-  a logical (default = FALSE) to indicate if additional traces should be
-  sent to the console.
 
 ## Value
 

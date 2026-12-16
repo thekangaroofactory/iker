@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">iker</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -164,7 +164,7 @@ Because upsert is implemented, the data.frame can mix new &amp; updated rows in 
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/load_data.html">load_data</a></span><span class="op">(</span>api <span class="op">=</span> <span class="st">"supabase"</span>, table <span class="op">=</span> <span class="st">"test"</span><span class="op">)</span></span></code></pre></div>
 <p>Is equivalent to:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/save_data.html">save_data</a></span><span class="op">(</span>connector <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>api <span class="op">=</span> <span class="st">"supabase"</span>, table <span class="op">=</span> <span class="st">"test"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/load_data.html">load_data</a></span><span class="op">(</span>connector <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>api <span class="op">=</span> <span class="st">"supabase"</span>, table <span class="op">=</span> <span class="st">"test"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>This is useful when several connectors may be used in the same app or when the connector values are stored as a list-like object (a YAML file for example).</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

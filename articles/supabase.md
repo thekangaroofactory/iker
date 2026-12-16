@@ -105,7 +105,7 @@ Is equivalent to:
 
 ``` r
 
-save_data(connector = list(api = "supabase", table = "test"))
+load_data(connector = list(api = "supabase", table = "test"))
 ```
 
 This is useful when several connectors may be used in the same app or

@@ -7,11 +7,12 @@ Write Data
 ``` r
 write_data(
   x,
+  file,
   path = Sys.getenv("R_IKER_PATH"),
   resource = NULL,
-  file,
   delim = ",",
-  verbose = FALSE
+  append = FALSE,
+  ...
 )
 ```
 
@@ -21,6 +22,10 @@ write_data(
 
   A data frame to write to disk.
 
+- file:
+
+  The name of the file to write (with extension)
+
 - path:
 
   A path where to write the data (see details).
@@ -29,17 +34,17 @@ write_data(
 
   An optional resource name (used as sub folder inside path).
 
-- file:
-
-  The name of the file to write (with extension)
-
 - delim:
 
-  Single character used to separate fields within a record.
+  The delimiter used to separate values.
 
-- verbose:
+- append:
 
-  If TRUE, additional messages will be sent to the console
+  If FALSE (default), the file will be overwritten.
+
+- ...:
+
+  arguments to pass to readr::write_delim().
 
 ## Value
 
