@@ -1,10 +1,7 @@
 
-
 #' Save Data To Connector
 #'
 #' @param ... arguments to pass to the connector function (see details).
-#' @param verbose a logical (default = FALSE) to indicate if additional traces
-#' should be sent to the console.
 #'
 #' @details
 #' The function is a wrapper around connector functions.
@@ -24,8 +21,7 @@
 #' save_data(file = "my_data.csv", path = getwd())
 #' }
 
-
-save_data <- function(..., verbose = FALSE) {
+save_data <- function(...) {
 
   # -- get ellipsis arguments
   args <- list(...)
@@ -44,14 +40,22 @@ save_data <- function(..., verbose = FALSE) {
 
   # -- file
   # only .csv is supported
-  if("file" %in% names(args))
+  if("file" %in% names(args)){
     f <- "write_data"
+
+    # -- deprecate verbose
+    if("verbose" %in% names(args)){
+      lifecycle::deprecate_soft("0.9.8", "write_data(verbose)")
+      args$verbose <- NULL}}
 
   # -- API
   else if("api" %in% names(args))
 
     # -- Supabase
     if(args$api == "supabase"){
+
+      # -- drop arg
+      args$api <- NULL
 
       # -- upsert
       if("data" %in% names(args))
@@ -62,6 +66,6 @@ save_data <- function(..., verbose = FALSE) {
         f <- "supabase_delete"}
 
   # -- call connector function & return
-  do.call(f, c(args, list(verbose = verbose)))
+  do.call(f, args)
 
 }
