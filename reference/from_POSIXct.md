@@ -24,5 +24,5 @@ character columns
 ``` r
 from_POSIXct(data.frame(a = Sys.time()))
 #>                          a
-#> 1 2026-12-16T13:23:05+0000
+#> 1 2026-12-16T13:24:48+0000
 ```
